@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+int evenCount(const int* a, int size)
+{
+    const int* p = a;
+    int count = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        if (*p % 2 == 0)
+            count++;
+
+        p++;
+    }
+
+    return count;
+}
+
+int main()
+{
+    int size;
+    cin >> size;
+
+    int* arr = new int[size];
+
+    for (int i = 0; i < size; i++)
+        cin >> arr[i];
+
+    cout << evenCount(arr, size);
+
+    delete[] arr;
+
+    return 0;
+}
